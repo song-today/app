@@ -1,2 +1,2 @@
 # app
-Last sahred song by someone else
+Check the last shared song.
