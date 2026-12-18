@@ -127,4 +127,14 @@ button img {
     background: peru;
     width: 50%;
     aspect-ratio: 1;
+    object-fit: cover;
+}
+
+/* The YouTube player only provides the sound, so keep it out of sight */
+#player {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    pointer-events: none;
 }

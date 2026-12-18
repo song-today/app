@@ -1,0 +1,47 @@
+[
+    {
+        "id": 1,
+        "date": "2026-12-12T21:05:00+01:00",
+        "person": "Jossua",
+        "youtubeId": "fJ9rUzIMcZQ",
+        "title": "Bohemian Rhapsody",
+        "artist": "Queen",
+        "message": "Friday night karaoke warm-up"
+    },
+    {
+        "id": 2,
+        "date": "2026-12-14T09:30:00+01:00",
+        "person": "Pablo",
+        "youtubeId": "hTWKbfoikeg",
+        "title": "Smells Like Teen Spirit",
+        "artist": "Nirvana",
+        "message": "Monday needs this"
+    },
+    {
+        "id": 3,
+        "date": "2026-12-15T18:12:00+01:00",
+        "person": "Anna",
+        "youtubeId": "4NRXx6U8ABQ",
+        "title": "Blinding Lights",
+        "artist": "The Weeknd",
+        "message": "Can't stop listening to it"
+    },
+    {
+        "id": 4,
+        "date": "2026-12-17T13:47:00+01:00",
+        "person": "Jossua",
+        "youtubeId": "JGwWNGJdvx8",
+        "title": "Shape of You",
+        "artist": "Ed Sheeran",
+        "message": "Guilty pleasure, don't judge"
+    },
+    {
+        "id": 5,
+        "date": "2026-12-18T08:41:00+01:00",
+        "person": "Pablo",
+        "youtubeId": "dQw4w9WgXcQ",
+        "title": "Never Gonna Give You Up",
+        "artist": "Rick Astley",
+        "message": "Best song of all time!!"
+    }
+]
