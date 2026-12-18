@@ -14,15 +14,6 @@ The app is two full-screen pages you swipe between, like the iOS home screen:
 - `.last` (page 1) and `.archive` (page 2), inside `.pages` (horizontal CSS scroll-snap).
 - `.dots` at the bottom shows the active page and lets you tap to switch.
 
-## Git workflow
-
-Two people push to this repo, so follow this routine:
-
-1. **Start from fresh `main`:** `git checkout main && git pull` before starting anything.
-2. **One branch per task:** never commit directly to `main`. Use short descriptive names, e.g. `archive-page`, `fix-dots`.
-3. **Small commits** with clear messages that say what changed.
-4. **Push the branch and open a Pull Request.** The other person reviews it, then it's merged into `main`.
-5. **Keep branches short-lived** (hours to a day). Pull `main` into your branch often if it lives longer.
 
 ## Avoiding conflicts
 
@@ -32,6 +23,6 @@ Two people push to this repo, so follow this routine:
 
 ## Instructions for Claude
 
-- Before making changes, check the current branch. If on `main`, pull and create a task branch first.
+- Before making changes, check the current branch if it have the last commit from the repository. Dont make any new branch and work always on the `main`.
 - Keep the HTML/CSS/JS split described above.
 - Before committing, summarize what changed so the human can review it.
