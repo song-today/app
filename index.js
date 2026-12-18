@@ -21,12 +21,11 @@ dots.forEach((dot, i) => {
 const SONGS_URL = 'songs.json';
 
 const lastPage = document.querySelector('.last');
-const playBtn = document.querySelector('#playBtn');
-const playIcon = playBtn.querySelector('img');
 
 let lastSong = null;
 let player = null;
 let playerReady = false;
+let onLastPage = true;
 
 // Load all songs, newest first
 async function loadSongs() {
@@ -88,33 +87,60 @@ function onYouTubeIframeAPIReady() {
         events: {
             onReady: () => {
                 playerReady = true;
-                if (lastSong) player.cueVideoById(lastSong.youtubeId);
-            },
-            onStateChange: (event) => {
-                setPlayIcon(event.data === YT.PlayerState.PLAYING);
+                startSong();
             },
             onError: (event) => {
                 // 101/150: the owner doesn't allow embedding. 100: video removed
                 console.warn('YouTube player error', event.data, lastSong);
-                setPlayIcon(false);
             },
         },
     });
 }
 
-function setPlayIcon(playing) {
-    playIcon.src = playing ? 'icons/pause.svg' : 'icons/play.svg';
-    playBtn.setAttribute('aria-label', playing ? 'Pause' : 'Play');
+function isPlaying() {
+    return player.getPlayerState() === YT.PlayerState.PLAYING;
 }
 
-playBtn.addEventListener('click', () => {
+// Runs once both the player and the song data are ready
+function startSong() {
     if (!playerReady || !lastSong) return;
-    if (player.getPlayerState() === YT.PlayerState.PLAYING) {
-        player.pauseVideo();
-    } else {
-        player.playVideo();
+    player.loadVideoById(lastSong.youtubeId); // loads and tries to autoplay
+
+    // Browsers block sound until the visitor interacts with the page,
+    // so if autoplay was blocked, start on the first tap/click/key instead
+    setTimeout(() => {
+        if (!isPlaying()) waitForFirstInteraction();
+    }, 1500);
+}
+
+function waitForFirstInteraction() {
+    const events = ['pointerdown', 'pointerup', 'touchend', 'keydown'];
+    const play = () => {
+        events.forEach((e) => document.removeEventListener(e, play));
+        if (onLastPage) player.playVideo();
+    };
+    events.forEach((e) => document.addEventListener(e, play));
+}
+
+// Pause when swiping to another page, resume when coming back
+let pausedBySwipe = false;
+
+pages.addEventListener('scroll', () => {
+    const nowOnLast = Math.round(pages.scrollLeft / pages.clientWidth) === 0;
+    if (nowOnLast === onLastPage || !playerReady) {
+        onLastPage = nowOnLast;
+        return;
     }
-});
+    onLastPage = nowOnLast;
+
+    if (!onLastPage && isPlaying()) {
+        player.pauseVideo();
+        pausedBySwipe = true;
+    } else if (onLastPage && pausedBySwipe) {
+        player.playVideo();
+        pausedBySwipe = false;
+    }
+}, { passive: true });
 
 
 /* START */
@@ -124,6 +150,6 @@ loadSongs()
         lastSong = songs[0];
         if (!lastSong) return;
         showLastSong(lastSong);
-        if (playerReady) player.cueVideoById(lastSong.youtubeId);
+        startSong();
     })
     .catch((error) => console.error(error));

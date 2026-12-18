@@ -37,7 +37,7 @@ body {
 }
 
 .last {
-    background: #B5CD00;
+    background: whitesmoke;
 }
 
 .archive {
@@ -78,18 +78,6 @@ body {
     background: transparent;
     border: none;
     height: 32px;
-    aspect-ratio: 1;
-    cursor: pointer;
-}
-
-#playBtn {
-    position: absolute;
-    bottom: calc(var(--space) * 6);
-    left: 50%;
-    transform: translateX(-50%);
-    background: transparent;
-    border: none;
-    height: 40px;
     aspect-ratio: 1;
     cursor: pointer;
 }
