@@ -1,3 +1,5 @@
+// DOTS
+
 const pages = document.querySelector('.pages');
 const dots = document.querySelectorAll('.dots button');
 
@@ -13,6 +15,21 @@ dots.forEach((dot, i) => {
         pages.scrollTo({ left: i * pages.clientWidth, behavior: 'smooth' });
     });
 });
+
+
+/* SHARE FORM */
+
+const addBtn = document.querySelector('#addBtn');
+const shareForm = document.querySelector('#shareForm');
+
+// Clicking + opens the form; clicking it again (now an ×) closes it
+function toggleForm() {
+    const isOpen = shareForm.classList.toggle('open');
+    addBtn.classList.toggle('open', isOpen);
+    addBtn.setAttribute('aria-expanded', isOpen);
+}
+
+addBtn.addEventListener('click', toggleForm);
 
 
 /* LAST SONG */

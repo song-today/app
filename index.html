@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>song for today</title>
+    <title>Song for today</title>
     <link rel="stylesheet" href="variables.css">
     <link rel="stylesheet" href="index.css">
 </head>
@@ -12,8 +12,10 @@
 <body>
 
     <main class="pages">
+        <button id="addBtn"><img src="icons/add.svg" alt=""></button>
+
         <div class="last">
-            <div id="data">
+            <div class="top">
                 <div id="date">
                     <span class="day">Today</span> at
                     <span class="time">8:41</span>
@@ -33,9 +35,6 @@
             <img src="" alt="" id="cover">
 
             <div id="player"></div>
-
-            <button id="addBtn"><img src="icons/add.svg" alt=""></button>
-
         </div>
 
         <div class="archive"></div>
@@ -45,6 +44,20 @@
         <button class="active" aria-label="Page 1"></button>
         <button aria-label="Page 2"></button>
     </nav>
+
+    <form id="shareForm" action="/form" method="post">
+        <div class="top">
+            <span>Share your own</span>
+
+            <input type="text" name="name" placeholder="Name" />
+
+            <input type="text" name="link" placeholder="Youtube link" />
+
+            <textarea type="text" name="message" placeholder="Write your message here" />
+        </div>
+
+        <button class="sendbutton">Send!</button>
+    </form>
 
     <script src="index.js"></script>
 
