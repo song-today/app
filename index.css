@@ -68,6 +68,47 @@ body {
     background: #fff;
 }
 
+/*FORM*/
+.form {
+    display: flex;
+}
+
+#shareForm {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    background: whitesmoke;
+}
+
+#shareForm.open {
+    display: flex;
+}
+
+input::placeholder {
+    opacity: 0.5;
+}
+
+input {
+    background-color: transparent;
+    border-color: transparent;
+    font-size: var(--fs-normal);
+}
+
+input[name="message"] {
+    font-size: var(--fs-big);
+}
+
+.sendbutton {
+    position: fixed;
+    bottom: 0px;
+    width: 100%;
+    background-color: transparent;
+    border-color: transparent;
+    height: 40px;
+    background-color: red;
+}
+
 
 
 /*BUTTONS*/
@@ -80,6 +121,14 @@ body {
     height: 32px;
     aspect-ratio: 1;
     cursor: pointer;
+    z-index: 2;
+    /* stays above the form so it can close it */
+    transition: transform 0.2s;
+}
+
+/* The + turns into an × while the form is open */
+#addBtn.open {
+    transform: rotate(45deg);
 }
 
 button img {
@@ -87,12 +136,13 @@ button img {
     width: auto;
 }
 
-/*LAST*/
-#data {
+/*LAST SONG*/
+.top {
     padding: calc(var(--space) * 1.5);
     display: flex;
     flex-direction: column;
     gap: 12px;
+    width: 100%;
 }
 
 #date {
