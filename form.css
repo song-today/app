@@ -1,0 +1,32 @@
+body{
+
+    background-color: aqua;
+    list-style: none;
+}
+.form{
+
+    display: flex;
+    
+
+}
+input::placeholder {
+  font-weight: bold;
+  opacity: 0.5;
+ color: rgb(3, 191, 191)
+ 
+}
+input{
+
+    background-color: transparent;
+    border-color: transparent;
+}
+
+.sendbutton{
+    position: fixed;
+  bottom: 20px;
+
+
+    background-color: transparent;
+    border-color: transparent;
+
+}
