@@ -8,9 +8,10 @@ html,
 body {
     height: 100%;
     overflow: hidden;
+    font-family: sans-serif;
 }
 
-/* Horizontal pager: each page snaps into place, like the iOS home screen */
+/* PAGES*/
 .pages {
     display: flex;
     width: 100vw;
@@ -21,13 +22,14 @@ body {
     overscroll-behavior-x: contain;
     -webkit-overflow-scrolling: touch;
     scrollbar-width: none;
+    position: relative;
 }
 
 .pages::-webkit-scrollbar {
     display: none;
 }
 
-.pages > div {
+.pages>div {
     flex: 0 0 100vw;
     height: 100%;
     scroll-snap-align: start;
@@ -35,18 +37,18 @@ body {
 }
 
 .last {
-    background: blue;
+    background: whitesmoke;
 }
 
 .archive {
     background: red;
 }
 
-/* Page indicator dots */
+/*DOTS*/
 .dots {
     position: fixed;
     left: 50%;
-    bottom: calc(20px + env(safe-area-inset-bottom));
+    bottom: calc(var(--space) * 2);
     transform: translateX(-50%);
     display: flex;
     gap: 8px;
@@ -64,4 +66,63 @@ body {
 
 .dots button.active {
     background: #fff;
+}
+
+
+
+/*BUTTONS*/
+#addBtn {
+    position: fixed;
+    top: calc(var(--space) * 1.5);
+    right: calc(var(--space) * 1.5);
+    background: transparent;
+    border: none;
+    height: 32px;
+    aspect-ratio: 1;
+    cursor: pointer;
+}
+
+button img {
+    height: 100%;
+    width: auto;
+}
+
+/*LAST*/
+#data {
+    padding: calc(var(--space) * 1.5);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+#date {
+    font-size: var(--fs-normal);
+}
+
+#song {
+    font-size: var(--fs-normal);
+}
+
+#message {
+    font-size: var(--fs-big);
+}
+
+#cover {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: peru;
+    width: 50%;
+    aspect-ratio: 1;
+    object-fit: cover;
+}
+
+/* The YouTube player only provides the sound, so keep it out of sight */
+#player {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    pointer-events: none;
 }
